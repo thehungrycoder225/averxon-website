@@ -8,7 +8,7 @@ The website of AVERXON, a Filipino team from Marinduque that makes games from Ph
 
 The home page is one continuous 3D shot in 16 scenes. Every object is built from the same 5,206 triangles, baked from the AVERXON logo: the arrow becomes the Bakunawa, the Bakunawa circles a floating world of games, and that world becomes a network, a wireframe, a processor and a guarded signal that explain how we tackle an IT project.
 
-It ends at the launch pad. Visitors complete a sentence, each answer lights a gate, and launching flies the arrow through them. They then choose how to send the brief: Gmail, their email app, or copy.
+It ends at the launch pad. Each completed field of the contact form lights a gate, and sending flies the arrow through them. Visitors then choose how to send the message: Gmail, their email app, or copy.
 
 The page is complete without any of this. It falls back to an ordinary stacked document when there is no JavaScript or WebGL2, when the window is too short for the copy (under 560px, or 720px on phones), or when the visitor prefers reduced motion.
 
