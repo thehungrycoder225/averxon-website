@@ -159,6 +159,16 @@ blockquote { margin: 0; padding: 18px 20px; border-radius: 10px; background: rgb
 #rail a[aria-current] span, #rail a:hover span, #rail a:focus-visible span { opacity: 1 }
 &.js #motion { display: block; position: fixed; z-index: 15; right: 18px; bottom: 20px; min-height: 44px; padding: 0 16px; border: 1px solid #8790b3; border-radius: 6px; background: #fff; color: var(--navy); font: 500 .95rem var(--font-archivo), sans-serif; cursor: pointer }
 
+@media (max-width: 1120px) {
+  header { display: flex; gap: 14px }
+  header nav { display: none }
+  .menu { display: block; order: 3 }
+  .menu summary { list-style: none; cursor: pointer; min-height: 44px; min-width: 64px; display: grid; place-items: center; font-weight: 600 }
+  .menu summary::-webkit-details-marker { display: none }
+  .menu div { position: absolute; left: 0; right: 0; top: 100%; background: rgb(var(--ground)); padding: 10px var(--gutter) 24px; display: grid }
+  .menu a { min-height: 50px; display: flex; align-items: center; text-decoration: none; font-weight: 600 }
+  .menu .pill { justify-self: start; justify-content: space-between }
+}
 @media (max-width: 900px) {
   header nav, header > .btn, &.js #rail { display: none }
   header { display: flex; gap: 10px }
