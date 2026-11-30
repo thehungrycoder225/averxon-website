@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Space_Grotesk } from "next/font/google";
+import { Archivo, Poppins, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./film.css";
+import "./pages.css";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import {
   BRAND_NAME,
@@ -20,6 +22,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -48,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${spaceGrotesk.variable} dark`}
+      className={`${poppins.variable} ${spaceGrotesk.variable} ${archivo.variable} dark`}
     >
       <body className="flex min-h-screen flex-col bg-[#030237] text-[#F5F5FA] antialiased">
         <script

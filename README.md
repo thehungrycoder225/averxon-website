@@ -8,7 +8,7 @@ The website of AVERXON, a Filipino team from Marinduque that makes games from Ph
 
 The home page is one continuous 3D shot in 16 scenes. Every object is built from the same 5,206 triangles, baked from the AVERXON logo: the arrow becomes the Bakunawa, the Bakunawa circles a floating world of games, and that world becomes a network, a wireframe, a processor and a guarded signal that explain how we tackle an IT project.
 
-It ends at the launch pad. Each completed field of the contact form lights a gate, and sending flies the arrow through them. Visitors then choose how to send the message: Gmail, their email app, or copy.
+It ends at the launch pad. Each completed field of the contact form lights a gate, and sending flies the arrow through them. Visitors then choose how to send the message: Gmail, their email app, or copy. Anyone unsure what to ask for can pick "Help me decide" for a short guided conversation that recommends a project, listens to feedback and writes the message.
 
 The page is complete without any of this. It falls back to an ordinary stacked document when there is no JavaScript or WebGL2, when the window is too short for the copy (under 560px, or 720px on phones), or when the visitor prefers reduced motion.
 
@@ -42,7 +42,8 @@ components/experience/
   FilmHome.tsx            Home page content. Edit copy here
   FilmRuntime.tsx         Starts and stops the film
 experience/film/
-  film.js                 Scrolling, navigation, the launch form
+  film.js                 Scrolling and navigation
+  contact.js              The contact form and launch
   scene.js                Three.js scene: shapes, camera, labels, shaders
   mark.json               The logo as triangles: positions and colors
 content/                  Games, news and achievements for the other pages
@@ -50,6 +51,12 @@ components/site/          Header, footer and cards for the other pages
 docs/                     Locked design and governance documents
 tests/                    Unit and browser tests
 ```
+
+### Change the contact guide and links
+
+- **Questions, recommendations and rules:** `lib/guide.ts`. It is rule-based: each recommendation is a sum of visible points, and the reasons shown to visitors are the rules that fired. Run `npm test` after editing. The tests walk through every possible set of answers.
+- **Social links and hours:** `content/social.ts`. An icon appears when its link is filled in.
+- **3D scene behind a page:** `PAGE_SCENES` in `components/experience/DeepParallaxStage.tsx`.
 
 ### Change the home page
 
@@ -70,7 +77,6 @@ See [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md). Set `NEXT_PUBLIC_SITE_URL` to 
 
 - The launch form prepares a message for the visitor to send. It does not send or store anything itself.
 - `components/site/ContactForm.tsx` and `app/connect/actions.ts` are not used by any page. That action reports success without delivering the message, so connect it to an email service before using it.
-- The end-to-end test for the Connect form expects that unused form on `/connect`, so it fails until the form is restored or the test is removed.
 
 ## Contact
 
