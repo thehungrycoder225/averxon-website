@@ -1,4 +1,5 @@
 /* Home page only. Everything is nested under .avx-film so it cannot leak into other routes. */
+@keyframes avx-draw { from { stroke-dashoffset: 1 } }
 .avx-film {
 /* One continuous shot. Every object is built from the same 5,206 triangles baked from the AVERXON logo file.
    Copy sits on a fixed stage while the camera and triangles travel. Without film mode it is a plain stacked page. */
@@ -139,14 +140,15 @@ header .pill { min-height: 48px; padding: 0 5px 0 22px }
 .own label { color: var(--amber); font-weight: 500 }
 .own textarea { width: 100%; padding: 8px 0; min-height: 56px; font: 400 1.0625rem/1.4 var(--font-archivo), sans-serif; color: var(--fg); background: none; border: 0; border-bottom: 1px solid #6a72b8; border-radius: 0; resize: none; color-scheme: dark }
 .own textarea:focus { outline: 0; border-color: var(--amber) }
-/* Glass links tilt toward the pointer and catch light under it */
-.glasses ul { display: flex; flex-wrap: wrap; gap: 10px; perspective: 500px }
-.glass { --x: .5; --y: .5; position: relative; display: grid; justify-items: center; gap: 4px; width: 84px; padding: 13px 4px 10px; border-radius: 18px; border: 1px solid rgb(255 255 255 / .24); background: radial-gradient(90px circle at calc(var(--x) * 100%) calc(var(--y) * 100%), rgb(255 255 255 / .3), transparent 70%), linear-gradient(145deg, rgb(255 255 255 / .16), rgb(255 255 255 / .04)); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 1px 0 rgb(255 255 255 / .3) inset, 0 12px 28px -14px rgb(0 0 0 / .8); color: var(--fg); font: 500 .85rem/1.2 var(--font-archivo), sans-serif; cursor: pointer; transform: rotateX(calc((.5 - var(--y)) * 26deg)) rotateY(calc((var(--x) - .5) * 26deg)); transition: transform .18s var(--ease), border-color .2s }
-#info .glass { display: grid; text-decoration: none }
-.glass svg { width: 24px; height: 24px; transition: transform .25s var(--ease), color .2s }
-.glass:hover { border-color: rgb(255 255 255 / .55) }
-.glass:hover svg { transform: translateY(-3px) scale(1.1); color: var(--amber) }
-.glasses p:empty { display: none }
+/* Contact icons: small open strokes, no boxes or text. They redraw themselves on hover and keyboard focus. */
+.minis ul { display: flex; flex-wrap: wrap; margin-left: -11px }
+#info .mini, .mini { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--amber); cursor: pointer; transition: color .2s, transform .25s var(--ease) }
+.mini svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible }
+.mini path { stroke-dasharray: 1; stroke-dashoffset: 0 }
+#info .mini:is(:hover, :focus-visible) { color: #fff; transform: translateY(-2px) }
+.mini:is(:hover, :focus-visible) path { animation: avx-draw .6s var(--ease) }
+.mini:is(:hover, :focus-visible) path + path { animation-delay: .12s; animation-fill-mode: backwards }
+.minis p:empty { display: none }
 .end { justify-self: end; display: flex; gap: 12px; align-items: center }
 .fire, .ways { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center }
 .fire p, #sent { color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
@@ -236,7 +238,6 @@ blockquote { margin: 0; padding: 18px 20px; border-radius: 10px; background: rgb
   &.js #launch .desk { width: 100% }
   &.js #info { position: static; max-width: none; margin-top: 12px }
   #info > i, #info h3, #info > div > p { display: none }
-  .glass { width: 74px; padding: 9px 2px 7px; border-radius: 14px }
   .chat { height: 27svh }
   .reply .chips:has(.solid), .chips.quiet { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px }
   .reply .chips:has(.solid) button, .chips.quiet > * { flex: none }

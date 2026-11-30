@@ -38,7 +38,7 @@ function paint(s) {
 function read() {
   const x = Math.max(0, Math.min(LAST, scrollY / step())), i = Math.min(LAST - 1, Math.floor(x)), f = clamp01((x - i - .22) / .56); // hold, travel, hold
   film.s = i + f * f * (3 - 2 * f); film.wake();
-  root.classList.toggle('past', scrollY > LAST * step() + 8); // the clear header steps aside for the footer
+  root.classList.toggle('past', scrollY > LAST * step() + 64); // the clear header steps aside for the footer
 }
 const goTo = i => scrollTo({ top: i * step(), behavior: 'instant' });
 // Far jumps warp: the scene bursts into particles and reassembles at the destination, instead of rewinding the whole film.
