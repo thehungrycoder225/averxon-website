@@ -11,8 +11,8 @@ export function FilmHome() {
 <header role="banner">
   <a className="brand" href="#idea"><Image src="/assets/film/mark.png" alt="" width={50} height={28} /><span className="wordmark" translate="no">AVERXON<small>Studios and IT Solutions</small></span></a>
   <nav aria-label="Main"><a href="#myth">Studios</a><a href="#mess">IT solutions</a><a href="#tala">Work</a><a href="#record">Recognition</a><Link href="/news">News</Link></nav>
-  <a className="btn go" id="start" href="#launch"><Image src="/assets/film/mark.png" alt="" width={34} height={19} /><span>Start a project</span></a>
-  <details className="menu"><summary>Menu</summary><div><a href="#myth">Studios</a><a href="#mess">IT solutions</a><a href="#tala">Work</a><a href="#record">Recognition</a><Link href="/news">News</Link><a className="btn go" href="#launch"><Image src="/assets/film/mark.png" alt="" width={34} height={19} /><span>Start a project</span></a></div></details>
+  <a className="btn go pill" id="start" href="#launch"><span>Start a project</span><i aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></i></a>
+  <details className="menu"><summary>Menu</summary><div><a href="#myth">Studios</a><a href="#mess">IT solutions</a><a href="#tala">Work</a><a href="#record">Recognition</a><Link href="/news">News</Link><a className="btn go pill" href="#launch"><span>Start a project</span><i aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></i></a></div></details>
 </header>
 
 
@@ -121,25 +121,31 @@ export function FilmHome() {
 
 <section className="scene night" id="launch"><div className="copy">
   <form id="brief" noValidate>
-    <h2>Fuel it with your idea.</h2>
-    <div className="say">
-      <p><label htmlFor="name">My name is</label> <input id="name" name="name" autoComplete="name" required placeholder="your name…" aria-describedby="e-name" /><span className="err" id="e-name"></span></p>
-      <div className="kind" role="radiogroup" aria-labelledby="l-kind" aria-describedby="e-kind"><span id="l-kind">and I want to build</span>
-        <label><input type="radio" name="kind" value="a game" required /><b>a game</b></label><label><input type="radio" name="kind" value="a website" /><b>a website</b></label><label><input type="radio" name="kind" value="a system" /><b>a system</b></label><label><input type="radio" name="kind" value="something new" /><b>something new</b></label><span className="err" id="e-kind"></span></div>
-      <p><label htmlFor="who">for</label> <select id="who" name="who" required aria-describedby="e-who"><option value="">choose who…</option><option>my school</option><option>my business</option><option>our local government</option><option>our community</option><option>myself</option></select><span className="err" id="e-who"></span></p>
-      <p><label htmlFor="msg">because right now</label> <textarea id="msg" name="msg" rows={2} required placeholder="our bookings live in a group chat…" aria-describedby="e-msg"></textarea><span className="err" id="e-msg"></span></p>
+    <h2>Contact us</h2>
+    <p className="lead">Ask us for a quotation.</p>
+    <div className="lines">
+      <div className="line"><label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" required aria-describedby="e-name" /><span className="err" id="e-name"></span></div>
+      <div className="line"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" spellCheck={false} required aria-describedby="e-email" /><span className="err" id="e-email"></span></div>
+      <div className="line"><label htmlFor="phone">Phone, optional</label><input id="phone" name="phone" type="tel" autoComplete="tel" /></div>
+      <div className="line"><label htmlFor="kind">What are you building?</label><select id="kind" name="kind" required aria-describedby="e-kind" defaultValue=""><option value="">Choose one…</option><option value="a game">A game</option><option value="a website">A website</option><option value="a system">A system</option><option value="something new">Something new</option></select><span className="err" id="e-kind"></span></div>
+      <div className="line"><label htmlFor="msg">Your message</label><textarea id="msg" name="msg" rows={2} required aria-describedby="e-msg"></textarea><span className="err" id="e-msg"></span></div>
     </div>
-    <div className="fire"><button className="btn go" type="submit"><Image src="/assets/film/mark.png" alt="" width={34} height={19} /><span>Launch my brief</span></button><p id="fuel" role="status">0 of 4 gates lit</p></div>
-    <p className="reach">Barangay Bantad, Boac, Marinduque. <a href="tel:+639074527117">0907-452-7117</a></p>
+    <div className="fire"><button className="btn go pill" type="submit"><span>Send</span><i aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></i></button><p id="fuel" role="status">0 of 4 gates lit</p></div>
   </form>
   <div id="ticket" hidden>
-    <h2 tabIndex={-1}>Your brief is in the air.</h2>
+    <h2 tabIndex={-1}>Your message is on the pad.</h2>
     <p className="lead">One last step: choose how to send it to AVERXON. Nothing has been sent yet.</p>
-    <blockquote id="words" tabIndex={0} aria-label="Your brief"></blockquote>
-    <div className="ways"><a className="btn go" id="by-gmail" target="_blank" rel="noopener"><span>Send with Gmail</span></a><a className="btn alt" id="by-mail">Use my email app</a><button className="btn alt" id="by-copy" type="button">Copy the brief</button></div>
-    <p id="sent" role="status">Or write to averxonstudioassociation@gmail.com, or call 0907-452-7117.</p>
-    <button className="plain" id="edit" type="button">Edit my brief</button>
+    <blockquote id="words" tabIndex={0} aria-label="Your message"></blockquote>
+    <div className="ways"><a className="btn go" id="by-gmail" target="_blank" rel="noopener"><span>Send with Gmail</span></a><a className="btn alt" id="by-mail">Use my email app</a><button className="btn alt" id="by-copy" type="button">Copy the message</button></div>
+    <p id="sent" role="status"></p>
+    <button className="plain" id="edit" type="button">Edit my message</button>
   </div>
+  <address id="info"><i aria-hidden="true"></i><div>
+    <h3>Contact information</h3>
+    <p>Barangay Bantad<br />Boac, Marinduque<br />Philippines</p>
+    <p>Call us: <a href="tel:+639074527117">0907-452-7117</a></p>
+    <p><a href="mailto:averxonstudioassociation@gmail.com">averxonstudioassociation@gmail.com</a></p>
+  </div></address>
 </div></section>
 </div></div></main>
 
