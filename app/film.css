@@ -1,0 +1,204 @@
+/* Home page only. Everything is nested under .avx-film so it cannot leak into other routes. */
+@keyframes depart { 45% { transform: translate(52px, -22px) } 46% { transform: translate(-46px, 16px) } 100% { transform: none } }
+.avx-film {
+/* One continuous shot. Every object is built from the same 5,206 triangles baked from the AVERXON logo file.
+   Copy sits on a fixed stage while the camera and triangles travel. Without film mode it is a plain stacked page. */
+& {
+  --paper: #f4f7fd; --navy: #030237; --blue: #0a5cf0; --cyan: #01bef5; --amber: #fdb001; --orange: #ff6924;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --gutter: max(20px, 5vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+&.night, & .night { --fg: #f4f7fd; --muted: #c0c6e6; --line: #3a3f80; --surface: #0b0b4a; --accent: var(--amber); --on: var(--navy); --ground: 3 2 55 }
+&.day, & .day { --fg: var(--navy); --muted: #41466d; --line: #c3cde4; --surface: #fff; --accent: var(--blue); --on: #fff; --ground: 244 247 253 }
+&, & .night, & .day { color: var(--fg) }
+& { font: 400 1.0625rem/1.55 var(--font-archivo), system-ui, sans-serif; -webkit-font-smoothing: antialiased; color-scheme: dark; overflow-x: clip; background: var(--navy) }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+h1, h2, h3, .wordmark { font-stretch: 125%; font-weight: 600; letter-spacing: -.025em; line-height: 1.06; text-wrap: balance }
+h1 { font-size: clamp(2.2rem, 4.5vw, 4.6rem) }
+h2 { font-size: clamp(1.8rem, 3.5vw, 3.5rem) }
+h3 { font-size: 1.1rem; letter-spacing: -.01em }
+p, li { text-wrap: pretty }
+strong { font-weight: 600 }
+.lead { color: var(--muted); font-size: 1.15rem; max-width: 34em }
+a { color: inherit; text-underline-offset: .25em }
+a, button, label { touch-action: manipulation }
+img { display: block; max-width: 100%; height: auto }
+:focus-visible { outline: 3px solid var(--accent, var(--amber)); outline-offset: 4px; border-radius: 4px }
+.skip { position: fixed; z-index: 30; left: 16px; top: -80px; background: #fff; color: var(--navy); padding: 12px 18px }
+.skip:focus { top: 16px }
+
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; min-height: 72px; padding-inline: var(--gutter); background: rgb(var(--ground)) }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-height: 44px }
+.brand img { width: 50px }
+.wordmark { font-size: 1.05rem; letter-spacing: .07em; line-height: 1.2 }
+.wordmark small { display: block; font: 400 .82rem/1.3 var(--font-archivo), sans-serif; letter-spacing: 0; color: var(--muted) }
+header nav { display: flex; gap: 26px }
+header nav a { text-decoration: none; min-height: 44px; display: flex; align-items: center; font-weight: 500 }
+header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on); font: 600 1rem var(--font-archivo), sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s var(--ease), filter .15s }
+.btn:hover { filter: brightness(1.1) }
+.btn:active { transform: scale(.97) }
+header .btn { min-height: 44px; padding-inline: 18px }
+.menu { display: none }
+
+.scene { padding: 80px var(--gutter); background: rgb(var(--ground)) }
+.copy { display: grid; gap: 22px; max-width: 640px; min-width: 0 }
+.pair, .get { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 1px solid var(--line) }
+.pair a { padding: 16px 0; text-decoration: none; display: grid; gap: 2px; align-content: start; border-bottom: 2px solid transparent; transition: border-color .2s }
+.pair a:hover, .pair a:focus-visible { border-color: var(--c) }
+.pair strong { font-stretch: 125% }
+.pair span, .get p, .list span, .slot span { color: var(--muted) }
+.get { padding-top: 18px }
+.get > div { display: grid; gap: 6px; align-content: start }
+.list { border-top: 1px solid var(--line) }
+.list li { padding: 11px 0; border-bottom: 1px solid var(--line); display: grid; gap: 1px }
+.shot { width: min(100%, 60svh); aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; background: var(--surface) }
+.shot.whole { object-fit: contain; padding: 10px }
+.reach { color: var(--muted); font-size: 1rem }
+.reach a { text-decoration: underline; display: inline-flex; min-height: 24px }
+.link { text-decoration: underline; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; justify-self: start }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.slot { background: var(--surface); border-radius: 8px; padding: 20px; display: grid; gap: 8px; align-content: start }
+.slot.wait { background: none; border: 1px dashed #8790b3 }
+form { display: grid; gap: 14px }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px }
+legend, label.f { font-weight: 600; margin-bottom: 6px; padding: 0; display: block }
+fieldset label { position: relative }
+fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer }
+fieldset span { display: flex; align-items: center; min-height: 46px; padding: 0 16px; border: 1px solid #8790b3; border-radius: 6px; background: #fff }
+fieldset input:checked + span { background: var(--navy); color: #fff }
+fieldset input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px }
+input.t, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #8790b3; border-radius: 6px; padding: 11px 13px; color-scheme: light }
+textarea { min-height: 84px; resize: vertical }
+#form-note { color: var(--muted); overflow-wrap: anywhere }
+.case { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; border-radius: 8px; background: var(--surface) }
+.case b { font-stretch: 125%; font-weight: 600; color: var(--accent) }
+.ui { background: var(--surface); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; max-width: 560px; font-size: 1rem; line-height: 1.4; box-shadow: 0 1px 2px rgb(3 2 55 / .12), 0 14px 34px -14px rgb(3 2 55 / .28) }
+.ui p { color: var(--muted); font-size: .92rem }
+.ui .row { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding-top: 9px; border-top: 1px solid var(--line); align-items: center; text-align: right }
+.ui .row > :first-child { text-align: left }
+.ui .chips, .facts { display: flex; flex-wrap: wrap; gap: 8px }
+.ui .chips { justify-content: flex-end }
+.ui .chips span { padding: 3px 10px; border-radius: 5px; background: rgb(var(--ground)); font-size: .85rem; font-weight: 600 }
+.ui .chips .ok { background: #0b6b3a; color: #fff }
+.ui i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px }
+.facts li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: .97rem; background: rgb(var(--ground) / .8) }
+.status { color: var(--accent); font-weight: 600 }
+.snap { width: min(100%, 520px); border-radius: 8px; box-shadow: 0 14px 34px -14px rgb(3 2 55 / .35); outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px }
+#stage, #labels, #steps, #rail, #motion { display: none }
+
+/* Start and launch buttons */
+.go { position: relative; overflow: hidden; gap: 12px; isolation: isolate; background: linear-gradient(100deg, #ffd166, var(--amber) 45%, var(--orange)); color: var(--navy); box-shadow: 0 0 0 1px rgb(255 255 255 / .22) inset, 0 8px 28px -8px rgb(255 105 36 / .75); transition: transform .2s var(--ease), box-shadow .25s }
+.go img { width: 34px; filter: brightness(0) opacity(.86) }
+.go::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / .65) 50%, transparent 80%); transform: translateX(-110%) }
+.go:hover { filter: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .4) inset, 0 10px 40px -6px rgb(255 105 36 / .95) }
+.go:hover::before { transform: translateX(110%); transition: transform .7s var(--ease) }
+.go:hover img { animation: depart .55s var(--ease) }
+.say { display: grid; gap: 12px; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.35 }
+.say p, .say .kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px }
+.say .kind { gap: 8px }
+.say .kind > #l-kind { flex-basis: 100% }
+.say .kind label { position: relative }
+.say input:not([type=radio]), .say select, .say textarea { flex: 1 1 240px; width: auto; min-width: 0; min-height: 46px; font: 600 1em/1.35 var(--font-archivo), sans-serif; color: var(--amber); background: rgb(11 11 74 / .55); border: 0; border-bottom: 2px solid #8790d8; border-radius: 6px 6px 0 0; padding: 6px 12px; transition: border-color .2s, background-color .2s, box-shadow .2s; color-scheme: dark }
+.say textarea { flex-basis: 100%; min-height: 76px; resize: vertical }
+.say select option { background: #0b0b4a; color: #f4f7fd }
+.say ::placeholder { color: #a6aee0; opacity: 1; font-weight: 400 }
+.say :is(input, select, textarea):focus { outline: 0; border-color: var(--amber); background: rgb(11 11 74 / .9); box-shadow: 0 10px 30px -12px rgb(253 176 1 / .6) }
+.say :is(input, select, textarea)[aria-invalid=true] { border-color: #ff8a73 }
+.say .kind input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer }
+.say b { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #8790d8; border-radius: 999px; background: rgb(11 11 74 / .55); font-weight: 500; font-size: .85em; transition: background-color .2s, color .2s, transform .2s var(--ease), box-shadow .2s }
+.say .kind label:hover b { transform: translateY(-2px); border-color: var(--amber) }
+.say .kind input:checked + b { background: var(--amber); color: var(--navy); border-color: var(--amber); font-weight: 600; box-shadow: 0 0 26px -2px rgb(253 176 1 / .65) }
+.say .kind input:focus-visible + b { outline: 3px solid #fff; outline-offset: 3px }
+.err { flex-basis: 100%; color: #ffb3a1; font-size: 1rem }
+.err:empty { display: none }
+.fire, .ways { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center }
+.fire .btn { min-height: 58px; padding-inline: 28px; font-size: 1.1rem }
+.fire p, #sent { color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+#launch form { gap: 18px }
+#launch form[hidden], #ticket[hidden] { display: none }
+#ticket { display: grid; gap: 18px }
+#ticket h2:focus { outline: 0 }
+blockquote { margin: 0; padding: 18px 20px; border-radius: 10px; background: rgb(11 11 74 / .7); font-size: 1.15rem; line-height: 1.5; max-height: 30svh; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap }
+.alt { background: rgb(11 11 74 / .7); color: #f4f7fd; box-shadow: 0 0 0 1px #8790d8 inset }
+.plain { justify-self: start; background: none; border: 0; color: inherit; font: 500 1rem var(--font-archivo), sans-serif; text-decoration: underline; text-underline-offset: .25em; min-height: 44px; padding: 0; cursor: pointer }
+#view, #labels { transition: opacity .22s }
+&.warp #view, &.warp #labels, &.warp #steps { opacity: 0 }
+
+/* Film mode */
+&.js #stage { display: block; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+&.js header { position: fixed; left: 0; right: 0; background: linear-gradient(rgb(var(--ground) / .96) 45%, rgb(var(--ground) / 0)) }
+&.js #film { position: relative; height: calc(15 * 105svh + 100svh) }
+&.js #view { position: sticky; top: 0; height: 100svh; overflow: hidden }
+&.js .scene { position: absolute; inset: 0; padding: 88px var(--gutter) 40px; background: none; display: flex; align-items: center; overflow-y: auto; opacity: 0; pointer-events: none; scrollbar-width: none }
+&.js .scene.on { pointer-events: auto }
+&.js .copy { width: 43vw; max-width: none; margin-block: auto }
+&.js .right .copy { margin-left: auto; margin-right: 4vw; width: 41vw }
+&.js .low .copy { width: 100%; grid-template-columns: 1.15fr 1fr; column-gap: 6vw; align-items: end; margin-block: auto 24px }
+&.js .wide .copy { width: calc(100% - 90px); margin-block: auto 44px }
+&.js .phase .copy { padding-bottom: 64px }
+&.js #labels { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden }
+#labels span { position: absolute; left: 0; top: 0; opacity: 0; font-size: .95rem; font-weight: 500; white-space: nowrap; padding: 1px 7px; border-radius: 4px; background: rgb(var(--ground) / .85); color: var(--fg) }
+#labels span::before { content: ""; position: absolute; right: 100%; top: .8em; width: 34px; height: 1px; background: currentColor; margin-right: 4px }
+#labels span::after { content: ""; position: absolute; right: calc(100% + 36px); top: calc(.8em - 3px); width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50% }
+&.js #steps { position: fixed; z-index: 5; left: var(--gutter); right: calc(var(--gutter) + 150px); bottom: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s }
+&.js #steps.on { opacity: 1; visibility: visible }
+#steps a { text-decoration: none; min-height: 44px; padding-top: 10px; border-top: 2px solid var(--line); color: var(--muted); position: relative }
+#steps a::before { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left }
+#steps a[aria-current] { color: var(--fg); font-weight: 600 }
+&.js #rail { position: fixed; z-index: 6; right: 18px; top: 50%; transform: translateY(-50%); display: grid; color: var(--fg) }
+#rail a { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 34px; min-width: 32px; text-decoration: none; font-size: .9rem }
+#rail span { opacity: 0; transition: opacity .2s; background: rgb(var(--ground) / .8); padding: 0 6px; border-radius: 4px }
+#rail a::after { content: ""; width: 18px; height: 2px; background: currentColor; opacity: .5; transform: scaleX(.5); transform-origin: right; transition: transform .3s var(--ease), opacity .3s }
+#rail a[aria-current]::after { transform: none; opacity: 1 }
+#rail a[aria-current] span, #rail a:hover span, #rail a:focus-visible span { opacity: 1 }
+&.js #motion { display: block; position: fixed; z-index: 15; right: 18px; bottom: 20px; min-height: 44px; padding: 0 16px; border: 1px solid #8790b3; border-radius: 6px; background: #fff; color: var(--navy); font: 500 .95rem var(--font-archivo), sans-serif; cursor: pointer }
+
+@media (max-width: 900px) {
+  header nav, header > .btn, &.js #rail { display: none }
+  header { gap: 10px }
+  .menu { display: block }
+  .menu summary { list-style: none; cursor: pointer; min-height: 44px; min-width: 64px; display: grid; place-items: center; font-weight: 600 }
+  .menu summary::-webkit-details-marker { display: none }
+  .menu div { position: absolute; left: 0; right: 0; top: 100%; background: rgb(var(--ground)); padding: 10px var(--gutter) 24px; display: grid }
+  .menu a { min-height: 50px; display: flex; align-items: center; text-decoration: none; font-weight: 600 }
+  .slots { grid-template-columns: 1fr; gap: 8px }
+  &.js .scene { align-items: flex-end; padding: 0; overflow: hidden }
+  &.js .copy, &.js .right .copy, &.js .low .copy, &.js .wide .copy { width: 100%; margin: 0; grid-template-columns: minmax(0, 1fr); padding: 30px var(--gutter) 26px; gap: 13px; max-height: 62svh; overflow-y: auto; background: linear-gradient(rgb(var(--ground) / 0), rgb(var(--ground) / .92) 34px) }
+  &.js .phase .copy { padding-bottom: 74px }
+  .lead, .get p, .list span { font-size: 1rem }
+  h2 { font-size: 1.7rem }
+  .pair a { padding: 8px 0 }
+  &.js .shot { width: min(58%, 220px) }
+  .case { padding: 8px 12px; font-size: .9rem; line-height: 1.3 }
+  &.js .get p { font-size: .95rem; line-height: 1.4 }
+  &.js #tala .facts { display: none }
+  .ui { padding: 12px 14px; gap: 7px; font-size: .9rem }
+  .snap { width: min(72%, 230px) }
+  .facts li { font-size: .88rem; padding: 3px 9px }
+  &.js .slot { padding: 12px 14px; gap: 2px }
+  &.js .list li { padding: 7px 0 }
+  &.js #launch .copy { max-height: calc(100svh - 72px); padding-top: 26px; background: linear-gradient(rgb(var(--ground) / 0), rgb(var(--ground) / .7) 60px) }
+  .say { gap: 8px; font-size: 1.05rem }
+  .say input:not([type=radio]), .say select, .say textarea { flex-basis: 170px; font-size: 16px }
+  .say b { padding: 0 13px; font-size: 1rem }
+  .say textarea { min-height: 64px }
+  .menu .btn { justify-self: start; margin-top: 8px; padding-inline: 20px }
+  .ways .btn { flex: 1 1 100% }
+  &.js #steps { right: var(--gutter); bottom: 8px }
+  #steps { column-gap: 8px }
+  &.js #steps { grid-template-columns: auto auto auto auto auto; justify-content: stretch }
+  #steps a { font-size: .8rem; padding-top: 6px; white-space: nowrap }
+  &.js #motion { z-index: 25; top: calc(14px + env(safe-area-inset-top, 0px)); bottom: auto; right: calc(var(--gutter) + 68px); width: 44px; padding: 0; background: none; border: 0; color: var(--muted) }
+  #motion span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  #motion::before { content: ""; display: block; box-sizing: border-box; width: 14px; height: 16px; margin: auto; border-inline: 4px solid currentColor }
+  #motion.paused::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important }
+  &.js #motion { display: none }
+  .go:hover img { animation: none }
+}
+
+}

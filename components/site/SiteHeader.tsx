@@ -190,8 +190,8 @@ export function SiteHeader({ rightSlot }: SiteHeaderProps) {
             <span className='text-lg font-bold tracking-[0.22em] text-[#F5F5FA]'>
               AVERXON
             </span>
-            <span className='mt-0.5 text-[9px] font-medium tracking-[0.42em] text-[#B6B9C9]'>
-              STUDIOS
+            <span className='mt-1 text-[11px] font-medium text-[#B6B9C9]'>
+              Studios and IT Solutions
             </span>
           </span>
         </Link>

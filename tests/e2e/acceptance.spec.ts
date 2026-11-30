@@ -28,17 +28,27 @@ test.describe("AVERXON v2.1 E2E Acceptance Suite (AT01 - AT11)", () => {
     }
   });
 
-  test("AT02 & AT03: homepage renders all 6 chapters with deep-link anchors", async ({
+  test("AT02 & AT03: homepage renders all 16 scenes with deep-link anchors", async ({
     page,
   }) => {
     await page.goto("/");
     const chapters = [
-      "awakening",
-      "heritage",
-      "four-worlds",
-      "milestones",
-      "creation",
-      "future",
+      "idea",
+      "myth",
+      "eclipse",
+      "bakunawa",
+      "habulan",
+      "mayhem",
+      "mess",
+      "map",
+      "prototype",
+      "build",
+      "care",
+      "tala",
+      "bettermarinduque",
+      "offcams",
+      "record",
+      "launch",
     ];
     for (const id of chapters) {
       await expect(page.locator(`section#${id}`)).toBeVisible();
