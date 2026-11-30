@@ -1,0 +1,25 @@
+/* Pages other than home: the same clear header, 3D world, type and glass surfaces, behind their existing content. */
+.avx-stage.avx-film { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: none }
+.avx-bar.avx-film { position: sticky; top: 0; z-index: 40; overflow: visible; background: none }
+.avx-bar.avx-film header { position: relative; background: none; transition: background-color .25s }
+.avx-bar.avx-film header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(3 2 55 / .55); backdrop-filter: blur(14px); opacity: 0; transition: opacity .25s }
+.avx-bar.avx-film[data-scrolled] header::before { opacity: 1 }
+.avx-bar.avx-film header nav a[aria-current] { color: var(--amber) }
+body:has(.avx-stage) { background: #030237 }
+
+body:has(.avx-stage) main#main-content { font-family: var(--font-archivo), system-ui, sans-serif }
+body:has(.avx-stage) main#main-content :is(h1, h2, h3) { font-stretch: 125%; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance }
+body:has(.avx-stage) main#main-content h1 { font-size: clamp(2.2rem, 4.4vw, 4.2rem) }
+body:has(.avx-stage) main#main-content .font-mono { font-family: inherit; font-size: .95rem; letter-spacing: 0; text-transform: none; font-weight: 500 }
+/* Cards on these pages share one gradient-and-border recipe; this turns it into glass. */
+body:has(.avx-stage) main#main-content [class*="from-[#151729]"] { background: rgb(11 11 74 / .62); backdrop-filter: blur(16px) saturate(1.2); border-color: rgb(255 255 255 / .14); border-radius: 16px; overflow: hidden }
+body:has(.avx-stage) main#main-content .md\:gap-0 { gap: 16px }
+@media (min-width: 1024px) {
+  /* Leave room on the right for the world, as the home page does. */
+  body:has(.avx-stage) main#main-content > :first-child > section:not(#launch) > :is(h1, p, div) { max-width: 40rem }
+}
+
+.avx-desk.avx-film { background: none; overflow: visible; min-height: calc(100svh - 160px); display: grid; align-items: center; gap: 48px }
+.avx-desk .desk { max-width: 600px }
+@media (min-width: 901px) { .avx-desk.avx-film { grid-template-columns: minmax(0, 600px) 1fr } .avx-desk #info { justify-self: end; align-self: end; max-width: 460px } }
+@media (max-width: 1023px) { .avx-stage.avx-film #stage { opacity: .3 } .avx-stage.avx-film #labels { display: none } body:has(#launch) .avx-stage.avx-film #stage { opacity: .55 } }

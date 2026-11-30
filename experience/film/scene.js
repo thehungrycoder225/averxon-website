@@ -233,7 +233,7 @@ function frame(now) {
   const a = shots[i], b = shots[i + 1], v = via[i], L = q => v ? (f < .5 ? a[q] + (v[q] - a[q]) * ss(f * 2) : v[q] + (b[q] - v[q]) * ss(f * 2 - 1)) : a[q] + (b[q] - a[q]) * ss(f), near = n => clamp(1 - Math.abs(s - n));
   U.uFoc.value.set(near(3), near(4), near(5)); U.uIsl.value.set(+(K === 5), +(K === 4)); U.uLoose.value.set(+(K === 6), +(K === 5));
   U.uWire.value.set(WIRE[K] || 0, WIRE[K + 1] || 0); U.uGlow.value.set(GLOW[K] || 0, GLOW[K + 1] || 0);
-  U.uDay.value = clamp((s - 10.3) / .4) * (1 - clamp((s - 14.3) / .4)); U.uDim.value = clamp(1 - Math.abs(s - 2) * 1.6) * .55;
+  U.uDay.value = film.night ? 0 : clamp((s - 10.3) / .4) * (1 - clamp((s - 14.3) / .4)); U.uDim.value = clamp(1 - Math.abs(s - 2) * 1.6) * .55;
   U.uPart.value.x += ((film.part === 1 ? .3 : 1) - U.uPart.value.x) * ease; U.uPart.value.y += ((film.part === 0 ? .3 : 1) - U.uPart.value.y) * ease;
   const free = !still && mouse.x < 2; look.x += ((free ? mouse.x : 0) - look.x) * ease * .6; look.y += ((free ? mouse.y : 0) - look.y) * ease * .6;
   cam.position.set(look.x * .7, look.y * .4, 14); cam.lookAt(0, 0, 0);

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ContactDesk } from "@/components/site/ContactDesk";
 import { FilmRuntime } from "./FilmRuntime";
 
 /** Home page content. It is complete without JavaScript; FilmRuntime turns it into one continuous 3D shot. */
@@ -120,32 +121,7 @@ export function FilmHome() {
 </div></section>
 
 <section className="scene night" id="launch"><div className="copy">
-  <form id="brief" noValidate>
-    <h2>Contact us</h2>
-    <p className="lead">Ask us for a quotation.</p>
-    <div className="lines">
-      <div className="line"><label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" required aria-describedby="e-name" /><span className="err" id="e-name"></span></div>
-      <div className="line"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" spellCheck={false} required aria-describedby="e-email" /><span className="err" id="e-email"></span></div>
-      <div className="line"><label htmlFor="phone">Phone, optional</label><input id="phone" name="phone" type="tel" autoComplete="tel" /></div>
-      <div className="line"><label htmlFor="kind">What are you building?</label><select id="kind" name="kind" required aria-describedby="e-kind" defaultValue=""><option value="">Choose one…</option><option value="a game">A game</option><option value="a website">A website</option><option value="a system">A system</option><option value="something new">Something new</option></select><span className="err" id="e-kind"></span></div>
-      <div className="line"><label htmlFor="msg">Your message</label><textarea id="msg" name="msg" rows={2} required aria-describedby="e-msg"></textarea><span className="err" id="e-msg"></span></div>
-    </div>
-    <div className="fire"><button className="btn go pill" type="submit"><span>Send</span><i aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></i></button><p id="fuel" role="status">0 of 4 gates lit</p></div>
-  </form>
-  <div id="ticket" hidden>
-    <h2 tabIndex={-1}>Your message is on the pad.</h2>
-    <p className="lead">One last step: choose how to send it to AVERXON. Nothing has been sent yet.</p>
-    <blockquote id="words" tabIndex={0} aria-label="Your message"></blockquote>
-    <div className="ways"><a className="btn go" id="by-gmail" target="_blank" rel="noopener"><span>Send with Gmail</span></a><a className="btn alt" id="by-mail">Use my email app</a><button className="btn alt" id="by-copy" type="button">Copy the message</button></div>
-    <p id="sent" role="status"></p>
-    <button className="plain" id="edit" type="button">Edit my message</button>
-  </div>
-  <address id="info"><i aria-hidden="true"></i><div>
-    <h3>Contact information</h3>
-    <p>Barangay Bantad<br />Boac, Marinduque<br />Philippines</p>
-    <p>Call us: <a href="tel:+639074527117">0907-452-7117</a></p>
-    <p><a href="mailto:averxonstudioassociation@gmail.com">averxonstudioassociation@gmail.com</a></p>
-  </div></address>
+  <ContactDesk />
 </div></section>
 </div></div></main>
 

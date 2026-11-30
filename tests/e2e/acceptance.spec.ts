@@ -84,29 +84,40 @@ test.describe("AVERXON v2.1 E2E Acceptance Suite (AT01 - AT11)", () => {
     }
   });
 
-  test("AT08: Connect form validates errors and submits valid inquiry", async ({
-    page,
-  }) => {
+  test("AT08: contact form explains errors, then prepares a message without claiming it was sent", async ({ page }) => {
     await page.goto("/connect");
-    await page.getByRole("button", { name: /Submit Inquiry/i }).click();
-    await expect(page.getByTestId("contact-form-status")).toHaveAttribute(
-      "data-form-state",
-      "ERROR"
-    );
-
-    await page.getByLabel(/Full Name/i).fill("Maria Clara");
-    await page.getByLabel(/Email Address/i).fill("maria@averxon.ph");
-    await page
-      .getByLabel(/Message/i)
-      .fill(
-        "We would like to partner with AVERXON on a Philippine cultural game exhibition."
-      );
-    await page.getByRole("button", { name: /Submit Inquiry/i }).click();
-    await expect(page.getByTestId("contact-form-status")).toHaveAttribute(
-      "data-form-state",
-      "SUCCESS"
-    );
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(page.locator("#e-name")).not.toBeEmpty();
+    await page.getByLabel("Name", { exact: true }).fill("Maria Clara");
+    await page.getByLabel("Email", { exact: true }).fill("maria@example.com");
+    await page.getByLabel("What are you building?").selectOption("a system");
+    await page.locator("#msg").fill("Our bookings live in a group chat.");
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(page.locator("#words")).toContainText("Our bookings live in a group chat.");
+    await expect(page.getByText("Nothing has been sent yet")).toBeVisible();
+    await expect(page.locator("#by-gmail")).toHaveAttribute("href", /^https:\/\/mail\.google\.com\//);
   });
+
+  for (const route of ["/connect", "/#launch"]) {
+    test(`AT12: the guide recommends, takes feedback and writes the message on ${route}`, async ({ page }) => {
+      await page.goto(route);
+      await page.waitForTimeout(1500);
+      await page.getByRole("button", { name: "Help me decide" }).click();
+      for (const answer of ["A resort or tourism group", "Requests or orders get lost", "Customers or the public", "Mostly on phones", "A complete solution"])
+        await page.getByRole("button", { name: answer }).click();
+      await page.getByLabel("In your words, optional").fill("puro chat ang booking namin");
+      await page.getByRole("button", { name: "Show my recommendation" }).click();
+      const card = page.locator(".chat .card");
+      await expect(card).toContainText("Booking and request system");
+      await expect(card).toContainText("You said");
+      await page.getByRole("button", { name: "That is not the problem" }).click();
+      await expect(card).not.toContainText("Booking and request system");
+      const title = (await card.locator("h3").textContent())!;
+      await page.getByRole("button", { name: "This fits, write my message" }).click();
+      await expect(page.locator("#msg")).toHaveValue(new RegExp(title));
+      await expect(page.locator("#msg")).toHaveValue(/puro chat/);
+    });
+  }
 
   test("AT10: passes automated WCAG 2.2 AA axe-core checks on Home, Games, and Connect", async ({
     page,

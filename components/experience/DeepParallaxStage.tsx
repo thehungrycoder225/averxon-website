@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import type { ChapterId } from "@/content/schema";
 import { cn } from "@/lib/utils";
 import { useParallaxMotion } from "@/components/experience/parallaxEngine";
+import { PageStage } from "@/components/experience/PageStage";
 
 interface DepthLayerSpec {
   src: string;
@@ -424,80 +425,12 @@ const PAGE_SCENE_CONFIG: Record<
  * (`/games`, `/games/[slug]`, `/about`, `/achievements`, `/news`, `/connect`).
  * Optimized: zero React re-renders on scroll/pointer (direct DOM writes).
  */
+/** Scenes of the home page film that each page travels through. */
+const PAGE_SCENES: Record<PageSceneTheme, [number, number]> = {
+  about: [0, 1], games: [3, 5], babaylan: [3, 3.2], habulan: [4, 4.2], "myth-mayhem": [5, 5.2], news: [7, 8], achievements: [14, 14.2], connect: [15, 15],
+};
+
 export function PageParallaxBackdrop({ theme }: { theme: PageSceneTheme }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const farRef = useRef<HTMLImageElement>(null);
-  const secondaryRef = useRef<HTMLImageElement>(null);
-  const cutoutRef = useRef<HTMLImageElement>(null);
-
-  useParallaxMotion(
-    rootRef,
-    ({ scrollY, pointerX, pointerY }) => {
-      if (farRef.current) {
-        farRef.current.style.transform = `translate3d(${(pointerX * -12).toFixed(1)}px, ${(scrollY * -0.12).toFixed(1)}px, -160px) scale(1.18)`;
-      }
-      if (secondaryRef.current) {
-        secondaryRef.current.style.transform = `translate3d(${(pointerX * -22).toFixed(1)}px, ${(scrollY * -0.22 + pointerY * -14).toFixed(1)}px, -70px)`;
-      }
-      if (cutoutRef.current) {
-        cutoutRef.current.style.transform = `translate3d(${(pointerX * 26).toFixed(1)}px, ${(scrollY * -0.34 + pointerY * 16).toFixed(1)}px, 45px) rotateY(${(pointerX * 5).toFixed(2)}deg)`;
-      }
-    },
-    [theme]
-  );
-
-  const cfg = PAGE_SCENE_CONFIG[theme] ?? PAGE_SCENE_CONFIG.games;
-
-  return (
-    <div
-      ref={rootRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
-    >
-      {/* Far Plane: Panoramic Crafted Backdrop */}
-      <img
-        ref={farRef}
-        src={cfg.bgImage}
-        alt=""
-        width={1920}
-        height={1080}
-        decoding="async"
-        fetchPriority="high"
-        className="h-full w-full object-cover object-center opacity-40 will-change-transform"
-        style={{ transform: "translate3d(0px, 0px, -160px) scale(1.18)" }}
-      />
-
-      {/* Mid-Far Secondary Artifact/Emblem Plane */}
-      {cfg.fgSecondary && (
-        <img
-          ref={secondaryRef}
-          src={cfg.fgSecondary}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute right-[24%] top-[12%] hidden h-64 w-64 object-contain opacity-15 will-change-transform lg:block"
-        />
-      )}
-
-      {/* Mid-Near Character Cutout Plane */}
-      <img
-        ref={cutoutRef}
-        src={cfg.fgCutout}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="absolute right-[2%] top-[10%] hidden h-[78vh] w-auto object-contain opacity-25 drop-shadow-[0_20px_50px_rgba(0,0,0,0.9)] will-change-transform lg:block"
-      />
-
-      {/* Atmospheric Radial Lighting & Left Safe-Zone Gradient */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `${cfg.accentGlow}, linear-gradient(90deg, rgba(3, 2, 55, 0.94) 0%, rgba(3, 2, 55, 0.78) 52%, rgba(3, 2, 55, 0.45) 100%)`,
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#030237]/75 via-transparent to-[#030237]" />
-    </div>
-  );
+  const [from, to] = PAGE_SCENES[theme];
+  return <PageStage from={from} to={to} />;
 }
